@@ -15,10 +15,11 @@ jobs:
     name: Static HTML, JavaScript and accessibility checks
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive (SHA-256 repository compatibility)
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 https://codeload.github.com/Aprilfade/teyvat-test/zip/refs/heads/main --output source.zip
+          unzip -q source.zip
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
