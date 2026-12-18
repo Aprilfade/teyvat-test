@@ -18,16 +18,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out test snapshot
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive (SHA-256 repository compatibility)
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 https://codeload.github.com/Aprilfade/teyvat-test/zip/refs/heads/main --output source.zip
+          unzip -q source.zip
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ./teyvat-test-main
   deploy:
     environment:
       name: github-pages
