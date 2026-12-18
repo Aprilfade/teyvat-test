@@ -12,9 +12,6 @@ jobs:
   lighthouse:
     name: Lighthouse mobile performance and quality audit
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: ./teyvat-test-main
     timeout-minutes: 15
     steps:
       - name: Download source archive (SHA-256 repository compatibility)
@@ -27,8 +24,10 @@ jobs:
         with:
           node-version: 22
       - name: Install Lighthouse
+        working-directory: ./teyvat-test-main
         run: npm install --no-save --no-package-lock lighthouse@12.6.0
       - name: Start static site
+        working-directory: ./teyvat-test-main
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/site.log 2>&1 &
           echo $! > /tmp/site.pid
@@ -39,6 +38,7 @@ jobs:
           cat /tmp/site.log
           exit 1
       - name: Run Lighthouse mobile audit
+        working-directory: ./teyvat-test-main
         run: |
           npx lighthouse http://127.0.0.1:8765/ \
             --form-factor=mobile \
@@ -47,6 +47,7 @@ jobs:
             --output=html --output=json \
             --output-path=./lighthouse-report
       - name: Summarize category scores and Core Web Vitals
+        working-directory: ./teyvat-test-main
         run: |
           node <<'NODE'
           const fs = require('node:fs');
