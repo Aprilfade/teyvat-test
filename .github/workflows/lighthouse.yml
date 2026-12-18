@@ -53,7 +53,8 @@ jobs:
           const fs = require('node:fs');
           const report = JSON.parse(fs.readFileSync('./lighthouse-report.report.json', 'utf8'));
           const categories = report.categories;
-          const minimumScores = { performance: 85, accessibility: 95, 'best-practices': 95, seo: 95 };
+          // Test deployment is intentionally noindex; Lighthouse SEO's noindex audit lowers the score by design.
+          const minimumScores = { performance: 85, accessibility: 95, 'best-practices': 95, seo: 65 };
           let failed = false;
           for (const [key, minimum] of Object.entries(minimumScores)) {
             const score = Math.round(categories[key].score * 100);
@@ -90,7 +91,7 @@ jobs:
         with:
           name: lighthouse-mobile-report
           path: |
-            lighthouse-report.report.html
-            lighthouse-report.report.json
+            teyvat-test-main/lighthouse-report.report.html
+            teyvat-test-main/lighthouse-report.report.json
           if-no-files-found: error
           retention-days: 14
