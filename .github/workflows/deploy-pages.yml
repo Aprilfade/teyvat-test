@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Check out test snapshot
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
