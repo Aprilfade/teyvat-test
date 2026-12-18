@@ -14,9 +14,6 @@ jobs:
   static-quality:
     name: Static HTML, JavaScript and accessibility checks
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./teyvat-test-main
     steps:
       - name: Download source archive (SHA-256 repository compatibility)
         shell: bash
@@ -28,6 +25,7 @@ jobs:
         with:
           node-version: 22
       - name: Validate the static site
+        working-directory: ./teyvat-test-main
         shell: bash
         run: |
           node <<'NODE'
