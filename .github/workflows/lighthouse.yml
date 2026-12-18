@@ -12,6 +12,9 @@ jobs:
   lighthouse:
     name: Lighthouse mobile performance and quality audit
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ./teyvat-test-main
     timeout-minutes: 15
     steps:
       - name: Download source archive (SHA-256 repository compatibility)
